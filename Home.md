@@ -5,7 +5,7 @@ The demo application serves as a sample for creating a data analytics solution f
 * The Data Visualization component
 
 ### IoT Application
-The IoT application serves one purpose - to track entrance and exit into a store. It uses a Windows 10 IoT Core powered device (I used a Raspberry Pi 2) and two Infrared Beam Break sensors to determine if someone exits or enters the store. 
+The IoT application serves one purpose - to track entrance and exit into a store. It uses a Windows 10 IoT Core powered device (I used a Raspberry Pi 2) and two Infrared Beam Break sensors to determine if someone exits or enters the store. When an event is triggered, it then sends a message to a Web API to store that information. 
 
 ### Server Component
 Simply put, the server component handles the transfer of data. 
