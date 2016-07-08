@@ -14,11 +14,13 @@ To create the IoT Device that can detect exit or entry through a door or other e
 
 #Schematic
 Below you can find the schematic that matches the code exactly using a Raspberry Pi 2 device. A brief explanation is included.
-* IR Leds are on the left and are always on
+* IR LEDs are on the left and are always on (when the Raspberry Pi 2 has power)
 * IR sensors are on the right
  * Blue wire indicates bridging the digital pins for the IR sensor to the Raspberry Pi 2
+ * The IR sensors are connected to 10K pull-up resistors
 * LEDs are in the middle (towards the left)
  * Green wire indicates bridging the digital pins from the LEDs to the Raspberry Pi 2
+ * The LEDs are connected to 220 OHM pull-up resistors
 * Red wire always bridges to hot (5V)
 * Black wire always bridges to ground
 ![Iot Schematic](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/IoTSchematic.png)
