@@ -27,4 +27,9 @@ Before you create an Azure App Service, first head to the [Azure SDK downloads p
 While that is installing, return to the Azure Portal. In your resource group, select "Add" and find "Web App" (Web App is another name for App Service). Click "Create" and give your "Web App" a name. Make sure you add it to your existing Resource Group that you just created. Finally, you will also need to create an App Service plan to host your App Service. Choose Create New and choose the option best suited for you (probably the cheapest one). 
 
 It will take a minute or two to deploy the newly created web app to your app service. When it is done, return to your resource group and navigate to the fresh app service. You should see something like the below:
- 
+ ![Azure App Service URL](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/AppServiceURL.PNG)
+
+Click to Copy the URL for the App Service, and in Visual Studio in the Keys.resx file, paste it as the value for the Resource with name "AzureWebAppUri". 
+
+## 4. Publish the ASP.NET Application to your App Service
+Back in Visual Studio, right click on the "EventApi" project and select "Publish".  
