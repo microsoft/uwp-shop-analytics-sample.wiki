@@ -11,3 +11,14 @@ To create the IoT Device that can detect exit or entry through a door or other e
  * I used the LEDs from this [sample](https://developer.microsoft.com/en-us/windows/iot/win10/GetStarted/rpi2/sdcard/stable/getstartedstep4), and so I needed 2 x 220 ohm resistors
 * Some sort of enclosure to fasten the IR beam sensors and make sure they are aligned (such as a door or prototype door)
 * Fasteners for the IR beam sensor (glue, tape, nails, etc...)
+
+#Schematic
+Below you can find the schematic that matches the code exactly using a Raspberry Pi 2 device. A brief explanation is included.
+* IR Leds are on the left and are always on
+* IR sensors are on the right
+ * Blue wire indicates bridging the digital pins for the IR sensor to the Raspberry Pi 2
+* LEDs are in the middle (towards the left)
+ * Green wire indicates bridging the digital pins from the LEDs to the Raspberry Pi 2
+* Red wire always bridges to hot (5V)
+* Black wire always bridges to ground
+![Iot Schematic](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/IoTSchematic.png)
