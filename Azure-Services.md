@@ -32,4 +32,13 @@ It will take a minute or two to deploy the newly created web app to your app ser
 Click to Copy the URL for the App Service, and in Visual Studio in the Keys.resx file, paste it as the value for the Resource with name "AzureWebAppUri". 
 
 ## 4. Publish the ASP.NET Application to your App Service
-Back in Visual Studio, right click on the "EventApi" project and select "Publish".  
+Back in Visual Studio, right click on the "EventApi" project and select "Publish". For "Select a publish target", choose "Microsoft Azure App Service". Sign in with the same credentials used for your Azure subscription. Navigate to your newly create App Service and select Publish. You can leave everything else as the defaults. 
+
+A browse should launch with your new ASP.NET web application running!
+
+You are going to have to publish once more (using these same steps) once you have all of the keys for the rest of the services added to the Keys.resx file, but the steps are the same and it should be fast now that the service is running.
+
+## 5. Create a DocumentDB Account
+[TODO]
+## 6. Create an Azure NotificationHub   
+[TODO]
