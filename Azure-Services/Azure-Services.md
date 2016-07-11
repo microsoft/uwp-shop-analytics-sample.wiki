@@ -34,11 +34,27 @@ Click to Copy the URL for the App Service, and in Visual Studio in the Keys.resx
 ## 4. Publish the ASP.NET Application to your App Service
 Back in Visual Studio, right click on the "EventApi" project and select "Publish". For "Select a publish target", choose "Microsoft Azure App Service". Sign in with the same credentials used for your Azure subscription. Navigate to your newly create App Service and select Publish. You can leave everything else as the defaults. 
 
-A browse should launch with your new ASP.NET web application running!
+A browser should launch with your new ASP.NET web application running!
 
 You are going to have to publish once more (using these same steps) once you have all of the keys for the rest of the services added to the Keys.resx file, but the steps are the same and it should be fast now that the service is running.
 
 ## 5. Create a DocumentDB Account
-[TODO]
+Return to your resource group in the Azure Portal. In the resource group, select "Add" and search for "documentDB". Select "Azure DocumentDB" and choose "Create". Give you DocumentDB account an ID, add it to the existing resource group, choose a location (geographically nearest to you) and select "Create". The new account will deploy to your resource group in just a moment. 
+
+Return to your resource group so that the list of resources refreshes. You should now see the DocumentDB account. Select the new DocumentDB account, choose "Add Database" and give it an ID. Click on the newly created database and then select "Add Collection". Choose your pricing for the selection (Standard should be ~$24 USE/month unless you use the service a lot, but S1 will be a more consistent ~$25 USD/month - I chose S1 for my demo).    
+
+Once the collection is created, navigate to it in the Azure portal and select "Document Explorer". Select "Create" and give the document an ID of "eventDoc" and select save.
+![DocumentDB Document Creation](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/DocDbDocCreation.png)
+
+Finally, in Visual Studio, in the Keys.resx file, add the following values:
+* DocDbCollectionName (which is the name of the collection you created)
+* DocDbDocName (which should be "eventDoc" if you followed these instrucitons)
+* DocDbKey (the primary key from your Azure DocDB account - see below for where to find this)
+* DocDbName (the database name for what you created - this is one level above the collection)
+* DocDbUri (the URI for your DocumentDB account - see below for where to find this)
+
+To get the DocDbUri and the DocDbKey, navigate to your DocumentDB account in the Azure portal and select "Keys" (shown below)
+![DocumentDB Key and Uri](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/DocDbKey.png)
+
 ## 6. Create an Azure NotificationHub   
 [TODO]
