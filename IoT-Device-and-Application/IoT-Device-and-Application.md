@@ -24,6 +24,7 @@ Below you can find the schematic that matches the code exactly using a Raspberry
 * Red wire always bridges to hot (5V)
 * Black wire always bridges to ground
 ![Iot Schematic](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/IoTSchematic.png)
+*Image made with [Fritzing](http://fritzing.org/)*
 
 #IoT Application High Level Overview
 The IoT consists of three major parts:
@@ -48,4 +49,3 @@ To prevent false-positives, I also use a 500ms timer to reset the state of the d
 
 ## Calling the Web API to Record the Event
 The event object is quite simple - it contains a boolean value (for enter or exit) and a DateTime value (for the time at which the event occurred). I then use the HttpClient class to create content to POST to my azure hosted web API. 
-
