@@ -57,4 +57,33 @@ To get the DocDbUri and the DocDbKey, navigate to your DocumentDB account in the
 ![DocumentDB Key and Uri](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/DocDbKey.png)
 
 ## 6. Create an Azure NotificationHub   
-[TODO]
+To create an Azure NotificationHub you have to go to the [Azure Management Portal](https://manage.windowsazure.com). This is the old Azure portal but it has support for Azure NotificationHubs. 
+
+Navigate to the "Service Bus" section and create a new namespace. Make sure to select type "Notification Hub".  Make sure to set the region to something geographically near you. It should look similar to the below.
+![New NotificationHub Namespace](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/NewNHNamespace.png) 
+
+The service bus namespace will be the container for the NotificationHub. After the namespace is created, navigate to it in the Azure Management Portal and select "New" and then "Notification Hub". Click "Quick Create" and give the Notification Hub a name.
+![New NotificationHub](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/ShopAnalyticsDocHub.PNG)
+
+Click on the new notification hub and click on "Configure". In the configuration, you will need to pass in a package SID and a client secret for your UWP application. In order to obtain these values you must associate the application with a product in the Windows Store. First make sure you have already signed up for a developer account at the [Windows Dev Center](https://developer.microsoft.com/en-us/windows).
+
+Once that is done, you can right click on "DataClient" (the project) in Visual Studio Solution Explorer. Navigate to Store -> Associate App With The Store... and sign in with your new dev center account. You can reserve an app name or pick an existing app name. 
+![Store Association](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/StoreAssociation.png)
+
+When the association is complete, you need to return to the [Windows Dev Center](https://developer.microsoft.com/en-us/windows) and sign in to your account. Navigate to your app dashboard and find the app that you associated your project with. 
+
+When you look at the App overview, you will see a "Services" button the left hand side. ![Dev Center App Overview](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/DevCenterServices.png)
+
+Click on "Services" and select "Push notifications". Click on the "Live Services site" link which will then display the Package SID for Windows Store as well as the Application Secrets.
+
+Return the Azure Management Portal for the Notification Hub Configuration settings and copy over Package SID and Application Secret into the respective fields (shown below)
+![Notification Hub Fields](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/NotificationHubEntryFields.png)
+
+Make sure there are no additional white spaces after you paste the values in. 
+
+Now that the hub and application are all setup, all you need to do is add the appropriate values into Keys.resx. 
+
+For NhNamespaceName, add the name of the Notification Hub namespace from the Azure Management Portal (not the name of the notification hub itself). For "NhListenConnection", get either the Primary or Secondary Key for "DefaultListendSharedAccessSignature" in the Azure Management Portal for the Notification Hub configuration. For "NhFullConnection", get either the Primary or Secondary key for "DefaultFullSharedAccessSignature". 
+![Shared Access Keys](https://github.com/Microsoft/uwp-shop-analytics-sample/blob/master/Images/SharedAccessKeys.png)
+
+If that was a lot of information, a helpful video can be found at the blog [here](https://mtaulty.com/2015/05/18/m_15833/).
